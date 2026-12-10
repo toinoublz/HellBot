@@ -4,6 +4,10 @@ import discord
 from easyDB import DB
 import gspread_utilities as gu
 
+import traceback
+
+database = DB("hellbot")
+
 async def is_geoguessr_id_correct(geoguessrId: str):
     """
     Checks if the given Geoguessr ID is correct.
@@ -116,3 +120,50 @@ async def get_player_datas(geoguessrId: str) -> dict:
         async with session.get(f"https://www.geoguessr.com/api/v3/users/{geoguessrId}") as r:
             tempRes.update(await r.json())
         return tempRes
+
+async def reset_cup(guild: discord.Guild):
+    """Reset Cup from Discord point of view"""
+    try:
+        print("On lance le reset")
+        for member in guild.get_role(database.get("registered_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("registered_role_id")))
+            await member.add_roles(guild.get_role(database.get("newbie_role_id")))
+        print("Registered role reset")
+        for member in guild.get_role(database.get("player_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("player_role_id")))
+            await member.add_roles(guild.get_role(database.get("newbie_role_id")))
+        print("Player role reset")
+        for member in guild.get_role(database.get("spectator_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("spectator_role_id")))
+            await member.add_roles(guild.get_role(database.get("newbie_role_id")))
+        print("Spectator role reset")
+        for member in guild.get_role(database.get("top4_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("top4_role_id")))
+        print("Top4 role reset")
+        for member in guild.get_role(database.get("top8_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("top8_role_id")))
+        print("Top8 role reset")
+        for member in guild.get_role(database.get("top16_role_id")).members:
+            print('.', end='', flush=True)
+            await member.remove_roles(guild.get_role(database.get("top16_role_id")))
+        print("Top16 role reset")
+        for category in guild.categories:
+            print('.', end='', flush=True)
+            if category.name.startswith("Salons d'équipes"):
+                for channel in category.channels:
+                    await channel.delete()
+                if category.name != "Salons d'équipes":
+                    await category.delete()
+        print("Categories reset")
+        for role in guild.roles:
+            print('.', end='', flush=True)
+            if '_' in role.name:
+                await role.delete()
+        print("Roles reset")
+    except Exception:
+        traceback.print_exc()

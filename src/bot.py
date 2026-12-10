@@ -632,6 +632,9 @@ async def on_message(message: discord.Message):
             else:
                 print(category.name)
 
+        elif message.content == "$reset" and message.author.id == 488048716276826152:
+            await hc.reset_cup(message.guild)
+
         elif message.content.startswith("$initmessagebienvenue"):
             view = discord.ui.View(timeout=None)
             player = discord.ui.Button(style=discord.ButtonStyle.primary, label="Player !", custom_id="init_player")

@@ -74,7 +74,7 @@ async def gspread_new_registration(member: dict):
     Returns nothing.
     """
     clientg = await connect_gsheet_api()
-    spreadsheet = await clientg.open("[ORGA] Hell Cup S2 Inscriptions")
+    spreadsheet = await clientg.open("[ORGA] Hell Cup S3 Inscriptions")
     worksheet = await spreadsheet.worksheet("Inscrits")
     await worksheet.append_row([member["discordId"], member["geoguessrId"], member["surname"], 0])
     return
@@ -108,7 +108,7 @@ async def gspread_new_team(
     :rtype: List[str]
     """
     clientg = await connect_gsheet_api()
-    spreadsheet = await clientg.open("[ORGA] Hell Cup S2 Inscriptions")
+    spreadsheet = await clientg.open("[ORGA] Hell Cup S3 Inscriptions")
     worksheet = await spreadsheet.worksheet("Inscrits")
     lines = await worksheet.get_all_records()
     player1Updated = player2Updated = False
@@ -134,7 +134,7 @@ async def gspread_new_team(
         "member2_geoguessrId": team["member2_geoguessrId"],
         "member1_surname": team["member1_surname"],
         "member2_surname": team["member2_surname"],
-        "team_name": team["member1_surname"] + "_" + team["member2_surname"],
+        "team_name": "team_" + team["member1_surname"] + "_" + team["member2_surname"],
         "firstMode": firstMode,
         "secondMode": secondMode,
         "thirdMode": thirdMode,
@@ -153,7 +153,7 @@ async def get_qualified_teams_names_if_id_is_able_to_bet(discordId: int):
         list: Une liste contenant les noms des équipes qualifiées.
     """
     clientg = await connect_gsheet_api()
-    spreadsheet = await clientg.open("[ORGA] Hell Cup S2 Inscriptions")
+    spreadsheet = await clientg.open("[ORGA] Hell Cup S3 Inscriptions")
     worksheetBets = await spreadsheet.worksheet("Bets")
     data = await worksheetBets.get_all_records()
     betDiscordIds = [int(bet["DiscordId"]) for bet in data]
@@ -181,6 +181,6 @@ async def place_bet(discordId: int, bet1: str, bet2: str, bet3: str, isAnonymous
         None
     """
     clientg = await connect_gsheet_api()
-    spreadsheet = await clientg.open("[ORGA] Hell Cup S2 Inscriptions")
+    spreadsheet = await clientg.open("[ORGA] Hell Cup S3 Inscriptions")
     worksheet = await spreadsheet.worksheet("Bets")
     await worksheet.append_row([str(discordId), bet1, bet2, bet3, isAnonymous, discordName])
