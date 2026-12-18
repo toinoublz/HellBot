@@ -165,5 +165,6 @@ async def reset_cup(guild: discord.Guild):
             if '_' in role.name:
                 await role.delete()
         print("Roles reset")
+        database.modify("team_text_channels_category_id", database.get("team_text_channels_category_id_original"))
     except Exception:
         traceback.print_exc()
